@@ -3,386 +3,382 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DünyayıGez! | Dil ve Kitap Dünyası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DünyayıGez!</title>
 <style>
-:root {
-  --gold:#d8b45a;
-  --lightgold:#f4df9b;
-  --bg:#100d09;
-  --panel:#1c1710;
-  --text:#f7f0df;
-  --muted:#c7bda8;
-}
 *{box-sizing:border-box}
-body{
- margin:0;color:var(--text);
- background:radial-gradient(ellipse at top,#392b1b,#15110c 55%,#090807);
- font:16px/1.6 Georgia,serif;
-}
-header{
- text-align:center;padding:42px 15px 28px;
- border-bottom:1px solid #8e6d2c;
- background:linear-gradient(120deg,#100d09,#302317,#100d09);
-}
-.brand{
- font-size:clamp(38px,7vw,68px);
- color:var(--lightgold);letter-spacing:2px;
- text-shadow:0 0 18px #b58a36;
-}
-.tag{color:var(--muted);letter-spacing:3px;font:11px Arial}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:18px}
-button{
- border:1px solid var(--gold);
- background:linear-gradient(#493519,#19130c);
- color:var(--lightgold);padding:10px 16px;
- border-radius:5px;cursor:pointer;
-}
-button:hover,.active{background:#80602a;color:white}
-main{max-width:1100px;margin:auto;padding:10px 17px 50px}
-.panel{
- background:linear-gradient(145deg,#211b13,#14110d);
- border:1px solid #80612d;border-radius:12px;
- padding:22px;margin:16px 0;box-shadow:0 12px 35px #0008;
-}
-h2{color:var(--lightgold);font-weight:normal;margin-top:0}
-.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-input,select,textarea{
- flex:1;min-width:170px;background:#0d0b08;color:white;
- border:1px solid #765b2c;border-radius:5px;padding:12px;
-}
-textarea{width:100%;min-height:130px}
-.small{color:var(--muted);font:13px Arial,sans-serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-.card{border:1px solid #66502a;background:#17130e;padding:15px;border-radius:8px;overflow-wrap:anywhere}
-.card h3{color:var(--lightgold);margin:0 0 7px;font-size:19px}
-.card p{margin:5px 0;color:#d7cbb3}
-.word{font-size:23px;color:#f3d98f}
-.status{color:#e9d18b;margin-top:12px;min-height:24px}
-.hidden{display:none}
-a{color:#e7c979}
-footer{text-align:center;color:#998b70;padding:30px;font:12px Arial}
+body{margin:0;background:#100d09;color:#f8edcf;font-family:Georgia,serif}
+header{text-align:center;padding:45px 15px;background:linear-gradient(120deg,#100b06,#493318,#100b06);border-bottom:2px solid #c49a43}
+header h1{font-size:clamp(38px,8vw,68px);color:#f3d98f;margin:5px;text-shadow:0 0 20px #b58a36}
+header p{letter-spacing:4px;color:#d6bd7e;font:12px Arial}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:20px}
+button{cursor:pointer;background:linear-gradient(#745321,#30200e);border:1px solid #d2aa56;color:#ffedb8;padding:11px 16px;border-radius:6px;font-size:14px}
+button:hover{background:#a17a35;color:white}
+button:active{transform:scale(.97)}
+main{max-width:1100px;margin:auto;padding:10px 16px 50px}
+.section{background:linear-gradient(145deg,#261d12,#15100b);border:1px solid #927039;border-radius:12px;padding:22px;margin:15px 0;box-shadow:0 10px 30px #0008}
+h2{color:#f0d58e;font-weight:normal}
+input,select,textarea{background:#0c0906;color:#fff;border:1px solid #9a7738;border-radius:5px;padding:12px;font-size:15px;min-width:0}
+input{flex:1}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px;margin-top:18px}
+.card{background:linear-gradient(145deg,#302313,#17110b);border:1px solid #98743a;border-radius:9px;padding:17px}
+.card h3{color:#f3d98f;margin:0 0 8px}
+.word{font-size:25px;color:#f6d989;margin-bottom:5px}
+.card p{color:#d8c9a7;margin:5px 0 13px}
+.card button{margin-top:8px}
+.small{font:13px Arial;color:#c7bda8}
+.result{margin-top:15px;color:#f3d98f}
+.page{display:none}
+.page.active{display:block}
+textarea{width:100%;min-height:140px;margin-top:15px}
+a{color:#f3d98f}
+footer{text-align:center;color:#a9956a;padding:30px;font:12px Arial}
 </style>
 </head>
 <body>
 
 <header>
- <div class="tag">DİL • KÜLTÜR • KEŞİF</div>
- <div class="brand">DünyayıGez!</div>
- <div class="tag">Kelimelerle dünyayı keşfet</div>
+<p>DİL • KÜLTÜR • KEŞİF</p>
+<h1>DünyayıGez!</h1>
+<p>KELİMELERLE DÜNYAYI KEŞFET</p>
 </header>
 
 <nav>
- <button class="tab active" data-tab="words">Kelime Hazinesi</button>
- <button class="tab" data-tab="books">Kitaplık</button>
- <button class="tab" data-tab="listen">Dinleme Odası</button>
- <button class="tab" data-tab="saved">Koleksiyonum</button>
+<button data-open="words">✦ Kelime Hazinesi</button>
+<button data-open="books">✦ Kitaplık</button>
+<button data-open="listen">✦ Dinleme Odası</button>
+<button data-open="saved">✦ Koleksiyonum</button>
 </nav>
 
 <main>
 
-<section id="words" class="panel">
- <h2>✦ Kelime Hazinesi</h2>
- <p class="small">Dört dilde kelime ara, Türkçe anlamını öğren ve kendi kelime koleksiyonunu oluştur.</p>
+<section id="words" class="section page active">
+<h2>✦ Kelime Hazinesi</h2>
+<p class="small">Bir dil seç, kelimeleri keşfet. Kartlara dokunarak telaffuzlarını dinle.</p>
 
- <div class="row">
-  <select id="lang">
-   <option value="en">İngilizce</option>
-   <option value="es">İspanyolca</option>
-   <option value="de">Almanca</option>
-   <option value="ar">Arapça</option>
-  </select>
-  <input id="wordInput" placeholder="Örnek: freedom">
-  <button id="lookup">Kelimeyi bul</button>
- </div>
+<div class="row">
+<select id="language">
+<option value="en">İngilizce</option>
+<option value="es">İspanyolca</option>
+<option value="de">Almanca</option>
+<option value="ar">Arapça</option>
+</select>
+<input id="searchWord" placeholder="Kelime ara...">
+<button id="searchButton">Ara</button>
+</div>
 
- <div id="wordResult" class="status">Bir kelime yazarak başlayabilirsin.</div>
- <div class="goldline"></div>
- <h3 style="color:#e9d18b">Örnek kelimeler</h3>
- <div id="examples" class="grid"></div>
+<div id="searchResult" class="result"></div>
+<div class="grid" id="wordCards"></div>
 </section>
 
-<section id="books" class="panel hidden">
- <h2>✦ Dünya Klasikleri Kitaplığı</h2>
- <p class="small">Kitapları ara, yazarlarını incele ve uygun olanları çevrimiçi oku.</p>
-
- <div class="row">
-  <select id="bookLang">
-   <option value="en">İngilizce</option>
-   <option value="es">İspanyolca</option>
-   <option value="de">Almanca</option>
-   <option value="ar">Arapça</option>
-  </select>
-  <input id="bookSearch" placeholder="Kitap veya yazar ara">
-  <button id="bookFind">Ara</button>
- </div>
-
- <div class="row" style="margin-top:10px">
-  <button id="bookPrev">← Önceki</button>
-  <button id="bookNext">Sonraki →</button>
- </div>
- <div id="bookStatus" class="status"></div>
- <div id="bookList" class="grid"></div>
+<section id="books" class="section page">
+<h2>✦ Dünya Kitaplığı</h2>
+<p class="small">Ücretsiz çevrimiçi kitapları keşfet.</p>
+<div class="row">
+<select id="bookLanguage">
+<option value="en">İngilizce</option>
+<option value="es">İspanyolca</option>
+<option value="de">Almanca</option>
+<option value="ar">Arapça</option>
+</select>
+<input id="bookSearch" placeholder="Kitap veya yazar ara...">
+<button id="findBooks">Kitapları bul</button>
+</div>
+<div id="bookStatus" class="result"></div>
+<div id="bookCards" class="grid"></div>
+<div class="row" style="margin-top:15px">
+<button id="prevBooks">← Önceki</button>
+<button id="nextBooks">Sonraki →</button>
+</div>
 </section>
 
-<section id="listen" class="panel hidden">
- <h2>✦ Dinleme Odası</h2>
- <p class="small">Yazdığın metni seçtiğin dilde sesli dinle.</p>
-
- <div class="row">
-  <select id="voiceLang">
-   <option value="en-US">İngilizce</option>
-   <option value="es-ES">İspanyolca</option>
-   <option value="de-DE">Almanca</option>
-   <option value="ar-SA">Arapça</option>
-  </select>
- </div>
-
- <textarea id="story">The world is full of beautiful places. Every new word opens a new door.</textarea>
-
- <div class="row" style="margin-top:12px">
-  <button id="speak">▶ Dinle</button>
-  <button id="stop">■ Durdur</button>
-  <button id="sample">Örnek metin</button>
- </div>
- <div id="voiceStatus" class="status"></div>
- <p class="small">Not: Sesler cihazında yüklü olan dil paketlerine bağlıdır.</p>
+<section id="listen" class="section page">
+<h2>✦ Dinleme Odası</h2>
+<p class="small">Metnini seçtiğin dilde sesli dinle.</p>
+<select id="listenLanguage">
+<option value="en-US">İngilizce</option>
+<option value="es-ES">İspanyolca</option>
+<option value="de-DE">Almanca</option>
+<option value="ar-SA">Arapça</option>
+<option value="tr-TR">Türkçe</option>
+</select>
+<textarea id="listenText" placeholder="Dinlemek istediğin metni buraya yaz...">Welcome to the world of languages. Every word is a new adventure.</textarea>
+<div class="row" style="margin-top:12px">
+<button id="playVoice">▶ Dinle</button>
+<button id="stopVoice">■ Durdur</button>
+</div>
+<div id="voiceStatus" class="result"></div>
 </section>
 
-<section id="saved" class="panel hidden">
- <h2>✦ Benim Kelime Koleksiyonum</h2>
- <p class="small">Kaydettiğin kelimeler bu tarayıcıda saklanır.</p>
- <div id="savedList" class="grid"></div>
+<section id="saved" class="section page">
+<h2>✦ Kelime Koleksiyonum</h2>
+<p class="small">Kaydettiğin kelimeler burada birikir.</p>
+<div id="savedCards" class="grid"></div>
 </section>
 
 </main>
 
-<footer>© DünyayıGez! • Merak et, öğren, keşfet.</footer>
+<footer>© DünyayıGez! • Öğrenmenin sınırı yok.</footer>
 
 <script>
-const $ = id => document.getElementById(id);
+(function(){
 
-let saved = JSON.parse(localStorage.getItem("dunyayiGezWords") || "[]");
-let page = 1;
-let bookQuery = "";
-let nextPageUrl = null;
-let previousPageUrl = null;
-
-const examples = {
- en:[["hello","merhaba"],["journey","yolculuk"],["beautiful","güzel"],["knowledge","bilgi"]],
- es:[["hola","merhaba"],["viaje","yolculuk"],["hermoso","güzel"],["conocimiento","bilgi"]],
- de:[["hallo","merhaba"],["Reise","yolculuk"],["schön","güzel"],["Wissen","bilgi"]],
- ar:[["مرحبا","merhaba"],["رحلة","yolculuk"],["جميل","güzel"],["معرفة","bilgi"]]
+const words={
+en:[
+["hello","Merhaba"],["love","Aşk"],["world","Dünya"],["beautiful","Güzel"],
+["freedom","Özgürlük"],["dream","Hayal"],["journey","Yolculuk"],
+["friend","Arkadaş"],["knowledge","Bilgi"],["happiness","Mutluluk"],
+["success","Başarı"],["adventure","Macera"],["peace","Barış"],
+["wonderful","Harika"],["sunshine","Güneş ışığı"],["hope","Umut"]
+],
+es:[
+["hola","Merhaba"],["amor","Aşk"],["mundo","Dünya"],["hermoso","Güzel"],
+["libertad","Özgürlük"],["sueño","Hayal"],["viaje","Yolculuk"],
+["amigo","Arkadaş"],["conocimiento","Bilgi"],["felicidad","Mutluluk"],
+["éxito","Başarı"],["aventura","Macera"],["paz","Barış"],
+["maravilloso","Harika"],["sol","Güneş"],["esperanza","Umut"]
+],
+de:[
+["hallo","Merhaba"],["Liebe","Aşk"],["Welt","Dünya"],["schön","Güzel"],
+["Freiheit","Özgürlük"],["Traum","Hayal"],["Reise","Yolculuk"],
+["Freund","Arkadaş"],["Wissen","Bilgi"],["Glück","Mutluluk"],
+["Erfolg","Başarı"],["Abenteuer","Macera"],["Frieden","Barış"],
+["wunderbar","Harika"],["Sonne","Güneş"],["Hoffnung","Umut"]
+],
+ar:[
+["مرحبا","Merhaba"],["حب","Aşk"],["عالم","Dünya"],["جميل","Güzel"],
+["حرية","Özgürlük"],["حلم","Hayal"],["رحلة","Yolculuk"],
+["صديق","Arkadaş"],["معرفة","Bilgi"],["سعادة","Mutluluk"],
+["نجاح","Başarı"],["مغامرة","Macera"],["سلام","Barış"],
+["رائع","Harika"],["شمس","Güneş"],["أمل","Umut"]
+]
 };
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+const languageCodes={en:"en-US",es:"es-ES",de:"de-DE",ar:"ar-SA"};
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem("gezWords")||"[]");}catch(e){saved=[];}
 
-function saveWord(w,t,l){
- if(!saved.some(x=>x.w===w && x.l===l)){
-  saved.unshift({w,t,l});
-  localStorage.setItem("dunyayiGezWords",JSON.stringify(saved));
+const get=id=>document.getElementById(id);
+
+function speak(text,lang){
+ if(!window.speechSynthesis){
+  get("voiceStatus").textContent="Tarayıcı sesli okumayı desteklemiyor.";
+  return;
  }
- renderSaved();
+ speechSynthesis.cancel();
+ const message=new SpeechSynthesisUtterance(text);
+ message.lang=lang;
+ speechSynthesis.speak(message);
 }
 
-function renderExamples(){
- const l=$("lang").value;
- $("examples").innerHTML=examples[l].map((x,i)=>`
-  <div class="card">
-   <div class="word">${escapeHTML(x[0])}</div>
-   <p>${escapeHTML(x[1])}</p>
-   <button data-example="${i}">＋ Koleksiyona ekle</button>
-  </div>`).join("");
+function showWords(){
+ const lang=get("language").value;
+ const list=words[lang]||[];
+ get("wordCards").innerHTML="";
 
- $("examples").querySelectorAll("button").forEach(b=>{
-  b.onclick=()=>{
-   const x=examples[l][Number(b.dataset.example)];
-   saveWord(x[0],x[1],l);
-   b.textContent="✓ Kaydedildi";
+ list.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("div");
+  title.className="word";
+  title.textContent=item[0];
+
+  const meaning=document.createElement("p");
+  meaning.textContent="Türkçesi: "+item[1];
+
+  const listen=document.createElement("button");
+  listen.textContent="🔊 Dinle";
+  listen.onclick=()=>speak(item[0],languageCodes[lang]);
+
+  const save=document.createElement("button");
+  save.textContent="＋ Kaydet";
+  save.style.marginLeft="6px";
+  save.onclick=()=>{
+   addSaved(item[0],item[1],lang);
+   save.textContent="✓ Kaydedildi";
   };
+
+  card.append(title,meaning,listen,save);
+  get("wordCards").appendChild(card);
  });
 }
 
-$("lang").onchange=renderExamples;
-renderExamples();
+function addSaved(word,meaning,lang){
+ if(!saved.some(x=>x.word===word&&x.lang===lang)){
+  saved.push({word,meaning,lang});
+  try{localStorage.setItem("gezWords",JSON.stringify(saved));}catch(e){}
+ }
+ showSaved();
+}
 
-$("lookup").onclick=async()=>{
- const w=$("wordInput").value.trim();
- const l=$("lang").value;
+function showSaved(){
+ const area=get("savedCards");
+ area.innerHTML="";
 
- if(!w){$("wordResult").textContent="Lütfen bir kelime yaz.";return;}
+ if(saved.length===0){
+  area.textContent="Henüz kelime kaydetmedin. Kelime Hazinesi bölümünden kelime ekleyebilirsin.";
+  return;
+ }
 
- $("wordResult").textContent="Çeviri aranıyor…";
+ saved.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("div");
+  title.className="word";
+  title.textContent=item.word;
+
+  const meaning=document.createElement("p");
+  meaning.textContent=item.meaning;
+
+  const remove=document.createElement("button");
+  remove.textContent="Sil";
+  remove.onclick=()=>{
+   saved.splice(index,1);
+   try{localStorage.setItem("gezWords",JSON.stringify(saved));}catch(e){}
+   showSaved();
+  };
+
+  card.append(title,meaning,remove);
+  area.appendChild(card);
+ });
+}
+
+/* Kelime arama */
+get("searchButton").onclick=async()=>{
+ const query=get("searchWord").value.trim();
+ const lang=get("language").value;
+ const result=get("searchResult");
+
+ if(!query){result.textContent="Önce bir kelime yaz.";return;}
+
+ result.textContent="Kelime aranıyor...";
+
+ const existing=words[lang].find(x=>x[0].toLowerCase()===query.toLowerCase());
+
+ if(existing){
+  result.textContent="Bulundu: "+existing[0]+" — "+existing[1];
+  return;
+ }
 
  try{
   const response=await fetch(
-   `https://api.mymemory.translated.net/get?q=${encodeURIComponent(w)}&langpair=${l}|tr`
+   "https://api.mymemory.translated.net/get?q="+
+   encodeURIComponent(query)+"&langpair="+lang+"%7Ctr"
   );
   const data=await response.json();
-  const translation=data.responseData?.translatedText || "Çeviri bulunamadı.";
+  const translation=data.responseData.translatedText;
 
-  $("wordResult").innerHTML=`
-   <div class="card">
-    <div class="word">${escapeHTML(w)}</div>
-    <p>Türkçesi: <b>${escapeHTML(translation)}</b></p>
-    <button id="saveCurrent">＋ Koleksiyona ekle</button>
-   </div>`;
+  result.textContent=query+" — Türkçesi: "+translation;
 
-  $("saveCurrent").onclick=()=>{
-   saveWord(w,translation,l);
-   $("saveCurrent").textContent="✓ Kaydedildi";
-  };
-
+  const add=document.createElement("button");
+  add.textContent="＋ Koleksiyona ekle";
+  add.style.marginLeft="10px";
+  add.onclick=()=>addSaved(query,translation,lang);
+  result.appendChild(add);
  }catch(error){
-  $("wordResult").textContent="Çeviri servisine ulaşılamadı. İnternet bağlantını kontrol et.";
+  result.textContent="Çeviri servisine ulaşılamadı. Biraz sonra tekrar dene.";
  }
 };
 
-function renderSaved(){
- $("savedList").innerHTML=saved.length
- ? saved.map((x,i)=>`
-   <div class="card">
-    <div class="word">${escapeHTML(x.w)}</div>
-    <p>${escapeHTML(x.t)}</p>
-    <button data-remove="${i}">Sil</button>
-   </div>`).join("")
- : "Henüz kelime kaydetmedin.";
+get("language").onchange=showWords;
 
- $("savedList").querySelectorAll("[data-remove]").forEach(b=>{
-  b.onclick=()=>{
-   saved.splice(Number(b.dataset.remove),1);
-   localStorage.setItem("dunyayiGezWords",JSON.stringify(saved));
-   renderSaved();
-  };
+/* Menü */
+document.querySelectorAll("[data-open]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
+  get(button.dataset.open).classList.add("active");
+
+  if(button.dataset.open==="saved")showSaved();
+  if(button.dataset.open==="books")loadBooks();
  });
-}
-renderSaved();
-
-/* Sayfa menüsü */
-document.querySelectorAll(".tab").forEach(button=>{
- button.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-
-  ["words","books","listen","saved"].forEach(id=>{
-   $(id).classList.toggle("hidden",id!==button.dataset.tab);
-  });
-
-  if(button.dataset.tab==="saved") renderSaved();
-  if(button.dataset.tab==="books" && !$("bookList").children.length) loadBooks();
- };
 });
 
-/* Kitaplık */
-async function loadBooks(url=null){
- const lang=$("bookLang").value;
- const address=url || (
-  `https://gutendex.com/books/?languages=${lang}&page=${page}`+
-  (bookQuery ? `&search=${encodeURIComponent(bookQuery)}` : "")
+/* Kitap arama */
+let bookPage=1;
+let bookNext=null;
+let bookPrevious=null;
+
+async function loadBooks(url){
+ const lang=get("bookLanguage").value;
+ const query=get("bookSearch").value.trim();
+ const address=url||(
+  "https://gutendex.com/books/?languages="+lang+
+  "&page="+bookPage+
+  (query?"&search="+encodeURIComponent(query):"")
  );
 
- $("bookStatus").textContent="Kitaplar yükleniyor…";
- $("bookList").innerHTML="";
+ get("bookStatus").textContent="Kitaplar yükleniyor...";
+ get("bookCards").innerHTML="";
 
  try{
   const response=await fetch(address);
   const data=await response.json();
+  bookNext=data.next;
+  bookPrevious=data.previous;
 
-  nextPageUrl=data.next;
-  previousPageUrl=data.previous;
+  get("bookStatus").textContent="Bulunan kitap sayısı: "+data.count;
 
-  $("bookStatus").textContent=`Toplam ${data.count} kitap • Sayfa ${page}`;
+  data.results.forEach(book=>{
+   const card=document.createElement("div");
+   card.className="card";
 
-  $("bookList").innerHTML=(data.results||[]).map(book=>{
-   const authors=(book.authors||[]).map(a=>a.name).join(", ") || "Bilinmeyen yazar";
-   const link=book.formats?.["text/html"] ||
-              book.formats?.["application/epub+zip"] ||
-              book.formats?.["text/plain; charset=utf-8"] ||
-              `https://www.gutenberg.org/ebooks/${book.id}`;
+   const title=document.createElement("h3");
+   title.textContent=book.title;
 
-   return `
-    <div class="card">
-     <h3>${escapeHTML(book.title)}</h3>
-     <p><b>Yazar:</b> ${escapeHTML(authors)}</p>
-     <p class="small">İndirme: ${book.download_count||0}</p>
-     <a href="${escapeHTML(link)}" target="_blank" rel="noopener">Kitabı aç / oku ↗</a>
-    </div>`;
-  }).join("");
+   const author=document.createElement("p");
+   author.textContent="Yazar: "+((book.authors||[]).map(a=>a.name).join(", ")||"Bilinmiyor");
 
-  if(!data.results?.length){
-   $("bookList").textContent="Bu sayfada kitap bulunamadı.";
-  }
+   const link=document.createElement("a");
+   link.href=book.formats["text/html"]||book.formats["application/epub+zip"]||("https://www.gutenberg.org/ebooks/"+book.id);
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="Kitabı aç / oku ↗";
 
+   card.append(title,author,link);
+   get("bookCards").appendChild(card);
+  });
+
+  if(!data.results.length)get("bookStatus").textContent="Bu aramada kitap bulunamadı.";
  }catch(error){
-  $("bookStatus").textContent="Kitap servisine ulaşılamadı. Tekrar deneyebilirsin.";
+  get("bookStatus").textContent="Kitap servisine bağlanılamadı.";
  }
 }
 
-$("bookFind").onclick=()=>{
- page=1;
- bookQuery=$("bookSearch").value.trim();
+get("findBooks").onclick=()=>{
+ bookPage=1;
+ loadBooks();
+};
+get("nextBooks").onclick=()=>{
+ if(bookNext){bookPage++;loadBooks(bookNext);}
+};
+get("prevBooks").onclick=()=>{
+ if(bookPrevious){bookPage=Math.max(1,bookPage-1);loadBooks(bookPrevious);}
+};
+get("bookLanguage").onchange=()=>{
+ bookPage=1;
  loadBooks();
 };
 
-$("bookNext").onclick=()=>{
- if(nextPageUrl){page++;loadBooks(nextPageUrl);}
+/* Dinleme */
+get("playVoice").onclick=()=>{
+ const text=get("listenText").value.trim();
+ if(!text){get("voiceStatus").textContent="Önce bir metin yaz.";return;}
+ get("voiceStatus").textContent="Ses hazırlanıyor...";
+ speak(text,get("listenLanguage").value);
+};
+get("stopVoice").onclick=()=>{
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ get("voiceStatus").textContent="Ses durduruldu.";
 };
 
-$("bookPrev").onclick=()=>{
- if(previousPageUrl){page=Math.max(1,page-1);loadBooks(previousPageUrl);}
-};
+/* İlk açılış */
+showWords();
+showSaved();
 
-$("bookLang").onchange=()=>{
- page=1;
- bookQuery="";
- $("bookSearch").value="";
- loadBooks();
-};
-
-/* Sesli okuma */
-function speak(text,language){
- if(!("speechSynthesis" in window)){
-  $("voiceStatus").textContent="Tarayıcın sesli okumayı desteklemiyor.";
-  return;
- }
-
- speechSynthesis.cancel();
-
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=language;
-
- const voices=speechSynthesis.getVoices();
- const voice=voices.find(v=>v.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase()));
-
- if(voice) utterance.voice=voice;
-
- utterance.onstart=()=>{$("voiceStatus").textContent="Sesli okuma başladı."};
- utterance.onend=()=>{$("voiceStatus").textContent="Okuma tamamlandı."};
- utterance.onerror=()=>{$("voiceStatus").textContent="Ses başlatılamadı. Cihazının ses ayarlarını kontrol et."};
-
- speechSynthesis.speak(utterance);
-}
-
-</html>
-$("speak").onclick=()=>{
- speak($("story").value,$("voiceLang").value);
-};
-
-$("stop").onclick=()=>{
- speechSynthesis.cancel();
- $("voiceStatus").textContent="Okuma durduruldu.";
-};
-
-$("sample").onclick=()=>{
- $("story").value=
- "Learning a language is a journey. Every day, you discover a new word and a new way to see the world.";
- speak($("story").value,$("voiceLang").value);
-};
+})();
 </script>
-
 </body>
+</html>
